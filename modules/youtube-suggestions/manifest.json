@@ -1,0 +1,1402 @@
+{
+  "id": "youtube-suggestions",
+  "name": "YouTube Vibe & Suggestions",
+  "version": "3.2.0",
+  "author": "Mochy Community",
+  "url": "https://raw.githubusercontent.com/starpayorg-sketch/Mochy-Vibe-Module/main/modules/youtube-suggestions",
+  "website": "https://music.youtube.com",
+  "icon": "assets/icon.png",
+  "banner": "assets/banner.png",
+  "description": "Mochy-native frosted dual-shader Vibe Studio, Quick Vibe Tuner, Taste Radar & CSS-animated Up Next Queue Radar — keeping Mochy's main UI 100% untouched.",
+  "category": "integrations",
+  "flairs": [
+    "YouTube Engine",
+    "Vibe Studio UI",
+    "Queue Radar"
+  ],
+  "resources": [
+    "home",
+    "recommendations",
+    "radio",
+    "made_for_you",
+    "playlists",
+    "history"
+  ],
+  "engine": "youtube_innertube",
+  "settings": [
+    {
+      "key": "vibe_mode",
+      "label": "Vibe & emotion mode",
+      "type": "select",
+      "default": "auto",
+      "description": "Locks Home suggestions and Up Next radio into your personal taste for this mood.",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Auto · Match your moment",
+          "description": "Adapts to time of day, active playlist/song taste, night listens & skips"
+        },
+        {
+          "value": "energize",
+          "label": "Energize · High energy",
+          "description": "Filters workout, driving beat & power tracks tailored to your taste"
+        },
+        {
+          "value": "feel_good",
+          "label": "Feel good · Bright & romantic",
+          "description": "Warm, upbeat, feel-good & romantic cuts from your account"
+        },
+        {
+          "value": "chill",
+          "label": "Chill · Relax & unwind",
+          "description": "Acoustic, lofi, unplugged & laid-back grooves filtered cleanly"
+        },
+        {
+          "value": "emotional",
+          "label": "Sad · Heartbreak & deep emotions",
+          "description": "Strictly filtered sad/soulful tracks from your sad playlists & taste"
+        },
+        {
+          "value": "focus",
+          "label": "Focus · Study & flow",
+          "description": "Steady instrumental, ambient & calm focus sessions"
+        },
+        {
+          "value": "party",
+          "label": "Party · Dance & club",
+          "description": "Club, dance & party anthems matched to your taste"
+        }
+      ]
+    },
+    {
+      "key": "account_priority",
+      "label": "Home feed order",
+      "type": "select",
+      "default": "youtube_first",
+      "options": [
+        {
+          "value": "youtube_first",
+          "label": "YouTube Account Home first",
+          "description": "Places connected YouTube Quick Picks, Account Playlists & Mixes up front"
+        },
+        {
+          "value": "balanced",
+          "label": "Blended with Local Library",
+          "description": "Interleaves local listening shelves alongside YouTube recommendations"
+        }
+      ]
+    },
+    {
+      "key": "discovery_balance",
+      "label": "Familiarity vs discovery",
+      "type": "select",
+      "default": "balanced",
+      "options": [
+        {
+          "value": "balanced",
+          "label": "Balanced",
+          "description": "Blends saved YouTube favorites with RDAT & Related discoveries"
+        },
+        {
+          "value": "familiar",
+          "label": "Comfort & Library",
+          "description": "Prioritizes your YouTube likes, mood playlists & Familiar chips"
+        },
+        {
+          "value": "discover",
+          "label": "Fresh Discovery",
+          "description": "Leans on Discover/Deep Cuts radio chips & similar artists in your vibe"
+        }
+      ]
+    },
+    {
+      "key": "seed_url",
+      "label": "YouTube seed URL (optional)",
+      "type": "text",
+      "default": "",
+      "hint": "https://music.youtube.com/playlist?list=... or watch?v=...",
+      "description": "Optional YouTube Music song, playlist, or channel URL to anchor mixes and Up Next."
+    },
+    {
+      "key": "studio_tab",
+      "label": "Default Vibe Studio tab",
+      "type": "select",
+      "default": "vibe",
+      "options": [
+        {
+          "value": "vibe",
+          "label": "Vibe & Mood"
+        },
+        {
+          "value": "library",
+          "label": "YT & Library"
+        },
+        {
+          "value": "radar",
+          "label": "Taste Radar"
+        },
+        {
+          "value": "tune",
+          "label": "Engine Tuning"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "title": "Tune Vibe & Suggestions",
+      "icon": "assets/ic_tuner.png",
+      "sheetPage": "vibe-quick-tuner"
+    },
+    {
+      "title": "Up Next Queue Radar",
+      "icon": "assets/ic_queue.png",
+      "openSheet": "vibe_queue_radar"
+    },
+    {
+      "title": "Open Vibe Studio",
+      "icon": "assets/ic_studio.png",
+      "page": "vibe-studio"
+    },
+    {
+      "title": "Similar YouTube Mix",
+      "icon": "assets/ic_mix.png",
+      "search": "{artist} {title} mix"
+    },
+    {
+      "title": "Artist Deep Cuts",
+      "icon": "assets/ic_artist.png",
+      "search": "{artist}"
+    },
+    {
+      "title": "Moods & Genres",
+      "icon": "assets/icon.png",
+      "route": "mood_and_genres"
+    }
+  ],
+  "sheets": {
+    "vibe_queue_radar": {
+      "look": "own",
+      "height": 0.86,
+      "corner": 28,
+      "veil": 0.66,
+      "padding": 18,
+      "handle": true,
+      "background": {
+        "type": "blurredcover",
+        "blur": 54,
+        "dim": 0.62
+      },
+      "keyframes": {
+        "cardIn": {
+          "0%": {
+            "y": 14,
+            "scale": 0.94,
+            "opacity": 0.0
+          },
+          "100%": {
+            "y": 0,
+            "scale": 1.0,
+            "opacity": 1.0
+          }
+        },
+        "beatGlow": {
+          "0%": {
+            "scale": 1.0
+          },
+          "50%": {
+            "scale": 1.04
+          },
+          "100%": {
+            "scale": 1.0
+          }
+        }
+      },
+      "styles": {
+        "title": {
+          "size": 17,
+          "weight": "bold",
+          "enter": {
+            "keyframes": "cardIn",
+            "duration": 360
+          }
+        },
+        "artist": {
+          "size": 13,
+          "color": "inkSoft"
+        },
+        ".glass-btn": {
+          "size": 42,
+          "fill": "#22FFFFFF"
+        },
+        ".mood-chip": {
+          "size": 40,
+          "fill": "#24FF2A54"
+        }
+      },
+      "blocks": [
+        {
+          "type": "row",
+          "gap": 12,
+          "blocks": [
+            {
+              "type": "image",
+              "image": "{cover}",
+              "width": 54,
+              "height": 54,
+              "corner": 14,
+              "animate": {
+                "keyframes": "beatGlow",
+                "clock": "bass",
+                "duration": 900
+              }
+            },
+            {
+              "type": "column",
+              "gap": 2,
+              "blocks": [
+                {
+                  "type": "title"
+                },
+                {
+                  "type": "artist"
+                }
+              ]
+            },
+            {
+              "type": "image",
+              "image": "{nextCover}",
+              "width": 40,
+              "height": 40,
+              "corner": 10
+            }
+          ]
+        },
+        {
+          "type": "space",
+          "size": 8
+        },
+        {
+          "type": "visualizer",
+          "style": "wave",
+          "count": 30,
+          "height": 34,
+          "color": "accent",
+          "round": true
+        },
+        {
+          "type": "space",
+          "size": 8
+        },
+        {
+          "type": "queue",
+          "style": "tree",
+          "limit": 45,
+          "height": 330,
+          "times": true,
+          "numbers": true,
+          "showCurrent": true,
+          "showHistory": false,
+          "collapsible": true,
+          "reorder": true,
+          "remove": true,
+          "tap": "play"
+        },
+        {
+          "type": "space",
+          "size": 10
+        },
+        {
+          "type": "row",
+          "gap": 10,
+          "blocks": [
+            {
+              "type": "button",
+              "action": "shuffle",
+              "class": "glass-btn"
+            },
+            {
+              "type": "button",
+              "action": "like",
+              "class": "mood-chip"
+            },
+            {
+              "type": "button",
+              "action": "radio",
+              "class": "glass-btn"
+            },
+            {
+              "type": "button",
+              "sheet": "sleepTimer",
+              "class": "glass-btn"
+            },
+            {
+              "type": "button",
+              "sheetPage": "vibe-quick-tuner",
+              "image": "assets/ic_tuner.png",
+              "class": "mood-chip"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "id": "vibe-studio",
+      "title": "Vibe Studio",
+      "subtitle": "Personal Mood Engine, Library & Queue Control",
+      "icon": "assets/ic_studio.png",
+      "inSettings": true,
+      "background": [
+        {
+          "type": "shader",
+          "shader": "shaders/mood_backdrop.agsl",
+          "fallback": [
+            "#18090F",
+            "#08060B"
+          ]
+        },
+        {
+          "type": "playingCover",
+          "blur": 44,
+          "dim": 0.68,
+          "opacity": 0.34
+        }
+      ],
+      "blocks": [
+        {
+          "type": "stack",
+          "height": 148,
+          "align": "bottom",
+          "blocks": [
+            {
+              "type": "image",
+              "image": "assets/banner.png",
+              "height": 148,
+              "corner": 24
+            },
+            {
+              "type": "blur",
+              "radius": 24,
+              "direction": "bottomToTop",
+              "ramp": 0.9,
+              "colors": [
+                "#00000000",
+                "#D00B070E"
+              ],
+              "height": 84,
+              "corner": 24
+            },
+            {
+              "type": "heading",
+              "text": "YouTube Vibe Studio"
+            }
+          ]
+        },
+        {
+          "type": "card",
+          "glass": {
+            "blur": 26,
+            "progressive": "radial"
+          },
+          "colors": [
+            "#2A220B14",
+            "#240D0912"
+          ],
+          "corner": 20,
+          "padding": 14,
+          "stroke": 1,
+          "strokeColor": "#36FF355E",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Active Vibe: {$vibe_mode}  ·  Feed: {$account_priority}  ·  Discovery: {$discovery_balance}"
+            }
+          ]
+        },
+        {
+          "type": "tabs",
+          "key": "studio_tab",
+          "glass": 26,
+          "corner": 20,
+          "tabs": [
+            {
+              "value": "vibe",
+              "label": "Vibe & Mood"
+            },
+            {
+              "value": "library",
+              "label": "YT & Library"
+            },
+            {
+              "value": "radar",
+              "label": "Taste Radar"
+            },
+            {
+              "value": "tune",
+              "label": "Engine Tuning"
+            }
+          ]
+        },
+        {
+          "type": "column",
+          "when": "studio_tab=vibe",
+          "gap": 12,
+          "blocks": [
+            {
+              "type": "card",
+              "glass": 28,
+              "colors": [
+                "#261C0A12",
+                "#220A080F"
+              ],
+              "corner": 24,
+              "padding": 14,
+              "stroke": 1,
+              "strokeColor": "#44FF355E",
+              "blocks": [
+                {
+                  "type": "shader",
+                  "shader": "shaders/vibe_pulse.agsl",
+                  "height": 112,
+                  "corner": 16,
+                  "fallback": "#230A13"
+                },
+                {
+                  "type": "space",
+                  "size": 10
+                },
+                {
+                  "type": "nowPlaying",
+                  "glass": 18,
+                  "corner": 18,
+                  "showControls": true,
+                  "showLyrics": true
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Emotion & Energy Lock (Home + Queue)"
+            },
+            {
+              "type": "row",
+              "gap": 8,
+              "blocks": [
+                {
+                  "type": "column",
+                  "gap": 0,
+                  "blocks": [
+                    {
+                      "type": "button",
+                      "when": "vibe_mode=auto",
+                      "text": "● Auto Moment",
+                      "icon": "assets/ic_studio.png",
+                      "colors": [
+                        "#FF2A54",
+                        "#B8143B"
+                      ],
+                      "corner": 18,
+                      "set": {
+                        "key": "vibe_mode",
+                        "value": "auto"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "when": "vibe_mode!=auto",
+                      "text": "Auto Moment",
+                      "icon": "assets/ic_studio.png",
+                      "filled": false,
+                      "glass": 22,
+                      "corner": 18,
+                      "set": {
+                        "key": "vibe_mode",
+                        "value": "auto"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "column",
+                  "gap": 0,
+                  "blocks": [
+                    {
+                      "type": "button",
+                      "when": "vibe_mode=emotional",
+                      "text": "● Sad & Deep",
+                      "icon": "assets/ic_tuner.png",
+                      "colors": [
+                        "#FF2A54",
+                        "#991133"
+                      ],
+                      "corner": 18,
+                      "set": {
+                        "key": "vibe_mode",
+                        "value": "emotional"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "when": "vibe_mode!=emotional",
+                      "text": "Sad & Deep",
+                      "icon": "assets/ic_tuner.png",
+                      "filled": false,
+                      "glass": 22,
+                      "corner": 18,
+                      "set": {
+                        "key": "vibe_mode",
+                        "value": "emotional"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "gap": 8,
+              "blocks": [
+                {
+                  "type": "column",
+                  "gap": 0,
+                  "blocks": [
+                    {
+                      "type": "button",
+                      "when": "vibe_mode=energize",
+                      "text": "● Energize",
+                      "colors": [
+                        "#FF5A2A",
+                        "#B82914"
+                      ],
+                      "corner": 18,
+                      "set": {
+                        "key": "vibe_mode",
+                        "value": "energize"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "when": "vibe_mode!=energize",
+                      "text": "Energize",
+                      "filled": false,
+                      "glass": 22,
+                      "corner": 18,
+                      "set": {
+                        "key": "vibe_mode",
+                        "value": "energize"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "column",
+                  "gap": 0,
+                  "blocks": [
+                    {
+                      "type": "button",
+                      "when": "vibe_mode=feel_good",
+                      "text": "● Feel Good",
+                      "colors": [
+                        "#F43F5E",
+                        "#BE123C"
+                      ],
+                      "corner": 18,
+                      "set": {
+                        "key": "vibe_mode",
+                        "value": "feel_good"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "when": "vibe_mode!=feel_good",
+                      "text": "Feel Good",
+                      "filled": false,
+                      "glass": 22,
+                      "corner": 18,
+                      "set": {
+                        "key": "vibe_mode",
+                        "value": "feel_good"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "gap": 8,
+              "blocks": [
+                {
+                  "type": "column",
+                  "gap": 0,
+                  "blocks": [
+                    {
+                      "type": "button",
+                      "when": "vibe_mode=chill",
+                      "text": "● Relax & Chill",
+                      "colors": [
+                        "#0EA5E9",
+                        "#0369A1"
+                      ],
+                      "corner": 18,
+                      "set": {
+                        "key": "vibe_mode",
+                        "value": "chill"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "when": "vibe_mode!=chill",
+                      "text": "Relax & Chill",
+                      "filled": false,
+                      "glass": 22,
+                      "corner": 18,
+                      "set": {
+                        "key": "vibe_mode",
+                        "value": "chill"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "column",
+                  "gap": 0,
+                  "blocks": [
+                    {
+                      "type": "button",
+                      "when": "vibe_mode=focus",
+                      "text": "● Focus Flow",
+                      "colors": [
+                        "#8B5CF6",
+                        "#5B21B6"
+                      ],
+                      "corner": 18,
+                      "set": {
+                        "key": "vibe_mode",
+                        "value": "focus"
+                      }
+                    },
+                    {
+                      "type": "button",
+                      "when": "vibe_mode!=focus",
+                      "text": "Focus Flow",
+                      "filled": false,
+                      "glass": 22,
+                      "corner": 18,
+                      "set": {
+                        "key": "vibe_mode",
+                        "value": "focus"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "button",
+              "when": "vibe_mode=party",
+              "text": "● Party & Club Energy",
+              "colors": [
+                "#EC4899",
+                "#9D174D"
+              ],
+              "corner": 18,
+              "set": {
+                "key": "vibe_mode",
+                "value": "party"
+              }
+            },
+            {
+              "type": "button",
+              "when": "vibe_mode!=party",
+              "text": "Party & Club Energy",
+              "filled": false,
+              "glass": 22,
+              "corner": 18,
+              "set": {
+                "key": "vibe_mode",
+                "value": "party"
+              }
+            },
+            {
+              "type": "card",
+              "glass": 24,
+              "colors": [
+                "#22140B10",
+                "#1C0A080C"
+              ],
+              "corner": 22,
+              "padding": 14,
+              "stroke": 1,
+              "strokeColor": "#24FFFFFF",
+              "blocks": [
+                {
+                  "type": "heading",
+                  "text": "Account & Seed Controls"
+                },
+                {
+                  "type": "setting",
+                  "key": "account_priority"
+                },
+                {
+                  "type": "setting",
+                  "key": "discovery_balance"
+                },
+                {
+                  "type": "setting",
+                  "key": "seed_url"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Quick Actions"
+            },
+            {
+              "type": "row",
+              "gap": 8,
+              "blocks": [
+                {
+                  "type": "button",
+                  "text": "Queue Radar",
+                  "icon": "assets/ic_queue.png",
+                  "colors": [
+                    "#FF2A54",
+                    "#B8143B"
+                  ],
+                  "corner": 18,
+                  "openSheet": "vibe_queue_radar"
+                },
+                {
+                  "type": "button",
+                  "text": "Similar Mix",
+                  "icon": "assets/ic_mix.png",
+                  "filled": false,
+                  "glass": 22,
+                  "corner": 18,
+                  "search": "{nowArtist} {nowTitle} mix"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "gap": 8,
+              "blocks": [
+                {
+                  "type": "button",
+                  "text": "Moods & Genres",
+                  "filled": false,
+                  "glass": 22,
+                  "corner": 18,
+                  "route": "mood_and_genres"
+                },
+                {
+                  "type": "button",
+                  "text": "Explore Feed",
+                  "filled": false,
+                  "glass": 22,
+                  "corner": 18,
+                  "route": "explore"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "column",
+          "when": "studio_tab=library",
+          "gap": 12,
+          "blocks": [
+            {
+              "type": "searchBar",
+              "placeholder": "Search YouTube songs, mixes & artists",
+              "glass": 24,
+              "corner": 24
+            },
+            {
+              "type": "heading",
+              "text": "Speed Dial & Quick Picks"
+            },
+            {
+              "type": "speedDial",
+              "layout": "grid",
+              "columns": 3,
+              "limit": 9,
+              "corner": 16,
+              "empty": "Play or pin songs to light up Quick Picks"
+            },
+            {
+              "type": "heading",
+              "text": "Account & Mood Playlists"
+            },
+            {
+              "type": "playlists",
+              "source": "all",
+              "layout": "grid",
+              "columns": 2,
+              "limit": 24,
+              "corner": 16,
+              "empty": "Connect your YouTube account or save playlists to see them here"
+            },
+            {
+              "type": "heading",
+              "text": "Liked Songs Vault"
+            },
+            {
+              "type": "songs",
+              "source": "liked",
+              "layout": "list",
+              "limit": 20,
+              "searchable": true,
+              "glass": 22
+            }
+          ]
+        },
+        {
+          "type": "column",
+          "when": "studio_tab=radar",
+          "gap": 12,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Listening DNA & Radar"
+            },
+            {
+              "type": "stats",
+              "glass": 24,
+              "corner": 24,
+              "showLibrary": true
+            },
+            {
+              "type": "heading",
+              "text": "Heavy Rotation Artists"
+            },
+            {
+              "type": "artists",
+              "source": "library",
+              "layout": "row",
+              "limit": 15
+            },
+            {
+              "type": "heading",
+              "text": "Most Played Seeds"
+            },
+            {
+              "type": "songs",
+              "source": "top",
+              "layout": "list",
+              "limit": 12,
+              "numbers": true,
+              "glass": 22
+            },
+            {
+              "type": "heading",
+              "text": "Recent Plays"
+            },
+            {
+              "type": "songs",
+              "source": "recent",
+              "layout": "list",
+              "limit": 10,
+              "glass": 22
+            }
+          ]
+        },
+        {
+          "type": "column",
+          "when": "studio_tab=tune",
+          "gap": 12,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Queue & Radio Controls"
+            },
+            {
+              "type": "appSetting",
+              "key": "autoloadmore",
+              "glass": 22,
+              "corner": 20
+            },
+            {
+              "type": "appSetting",
+              "key": "persistentshuffle",
+              "glass": 22,
+              "corner": 20
+            },
+            {
+              "type": "appSetting",
+              "key": "skipblend",
+              "glass": 22,
+              "corner": 20
+            },
+            {
+              "type": "appSetting",
+              "key": "audionormalization",
+              "glass": 22,
+              "corner": 20
+            },
+            {
+              "type": "appSetting",
+              "key": "skipsilence",
+              "glass": 22,
+              "corner": 20
+            },
+            {
+              "type": "heading",
+              "text": "App Manager & Routing"
+            },
+            {
+              "type": "settingsLink",
+              "target": "integrations",
+              "title": "Integrations & Account Sync",
+              "subtitle": "Manage YouTube Music account sync, playlists & library integrations",
+              "icon": "assets/icon.png",
+              "glass": 24,
+              "corner": 22
+            },
+            {
+              "type": "settingsLink",
+              "target": "audio_lab",
+              "title": "Audio Lab & Equalizer",
+              "subtitle": "Tune EQ curves, crossmix, and audio quality inside Mochy",
+              "icon": "assets/ic_tuner.png",
+              "glass": 24,
+              "corner": 22
+            },
+            {
+              "type": "settingsLink",
+              "target": "modules",
+              "title": "Module Manager",
+              "subtitle": "Check module updates or manage installed packs",
+              "icon": "assets/ic_studio.png",
+              "glass": 24,
+              "corner": 22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vibe-quick-tuner",
+      "title": "Quick Vibe Tuner",
+      "subtitle": "Live Home & Queue mood lock",
+      "icon": "assets/ic_tuner.png",
+      "inSettings": false,
+      "background": {
+        "type": "shader",
+        "shader": "shaders/mood_backdrop.agsl",
+        "fallback": [
+          "#190B11",
+          "#0B090E"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "Tune Now Playing Vibe"
+        },
+        {
+          "type": "card",
+          "glass": 24,
+          "colors": [
+            "#24180B12",
+            "#1C0A080D"
+          ],
+          "corner": 18,
+          "padding": 12,
+          "stroke": 1,
+          "strokeColor": "#30FFFFFF",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Now: {nowTitle} · {nowArtist}\nLocked mood: {$vibe_mode} · Discovery: {$discovery_balance}"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "column",
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "button",
+                  "when": "vibe_mode=auto",
+                  "text": "● Auto",
+                  "colors": [
+                    "#FF2A54",
+                    "#B8143B"
+                  ],
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "auto"
+                  }
+                },
+                {
+                  "type": "button",
+                  "when": "vibe_mode!=auto",
+                  "text": "Auto",
+                  "filled": false,
+                  "glass": 20,
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "auto"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "button",
+                  "when": "vibe_mode=emotional",
+                  "text": "● Sad",
+                  "colors": [
+                    "#FF2A54",
+                    "#991133"
+                  ],
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "emotional"
+                  }
+                },
+                {
+                  "type": "button",
+                  "when": "vibe_mode!=emotional",
+                  "text": "Sad",
+                  "filled": false,
+                  "glass": 20,
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "emotional"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "column",
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "button",
+                  "when": "vibe_mode=energize",
+                  "text": "● Energize",
+                  "colors": [
+                    "#FF5A2A",
+                    "#B82914"
+                  ],
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "energize"
+                  }
+                },
+                {
+                  "type": "button",
+                  "when": "vibe_mode!=energize",
+                  "text": "Energize",
+                  "filled": false,
+                  "glass": 20,
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "energize"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "button",
+                  "when": "vibe_mode=feel_good",
+                  "text": "● Feel Good",
+                  "colors": [
+                    "#F43F5E",
+                    "#BE123C"
+                  ],
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "feel_good"
+                  }
+                },
+                {
+                  "type": "button",
+                  "when": "vibe_mode!=feel_good",
+                  "text": "Feel Good",
+                  "filled": false,
+                  "glass": 20,
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "feel_good"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "column",
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "button",
+                  "when": "vibe_mode=chill",
+                  "text": "● Chill",
+                  "colors": [
+                    "#0EA5E9",
+                    "#0369A1"
+                  ],
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "chill"
+                  }
+                },
+                {
+                  "type": "button",
+                  "when": "vibe_mode!=chill",
+                  "text": "Chill",
+                  "filled": false,
+                  "glass": 20,
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "chill"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "button",
+                  "when": "vibe_mode=focus",
+                  "text": "● Focus",
+                  "colors": [
+                    "#8B5CF6",
+                    "#5B21B6"
+                  ],
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "focus"
+                  }
+                },
+                {
+                  "type": "button",
+                  "when": "vibe_mode!=focus",
+                  "text": "Focus",
+                  "filled": false,
+                  "glass": 20,
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "focus"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "button",
+                  "when": "vibe_mode=party",
+                  "text": "● Party",
+                  "colors": [
+                    "#EC4899",
+                    "#9D174D"
+                  ],
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "party"
+                  }
+                },
+                {
+                  "type": "button",
+                  "when": "vibe_mode!=party",
+                  "text": "Party",
+                  "filled": false,
+                  "glass": 20,
+                  "corner": 16,
+                  "set": {
+                    "key": "vibe_mode",
+                    "value": "party"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "divider"
+        },
+        {
+          "type": "heading",
+          "text": "Discovery Dial"
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "column",
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "button",
+                  "when": "discovery_balance=familiar",
+                  "text": "● Familiar",
+                  "colors": [
+                    "#FF2A54",
+                    "#991133"
+                  ],
+                  "corner": 16,
+                  "set": {
+                    "key": "discovery_balance",
+                    "value": "familiar"
+                  }
+                },
+                {
+                  "type": "button",
+                  "when": "discovery_balance!=familiar",
+                  "text": "Familiar",
+                  "filled": false,
+                  "glass": 20,
+                  "corner": 16,
+                  "set": {
+                    "key": "discovery_balance",
+                    "value": "familiar"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "button",
+                  "when": "discovery_balance=balanced",
+                  "text": "● Balanced",
+                  "colors": [
+                    "#FF2A54",
+                    "#991133"
+                  ],
+                  "corner": 16,
+                  "set": {
+                    "key": "discovery_balance",
+                    "value": "balanced"
+                  }
+                },
+                {
+                  "type": "button",
+                  "when": "discovery_balance!=balanced",
+                  "text": "Balanced",
+                  "filled": false,
+                  "glass": 20,
+                  "corner": 16,
+                  "set": {
+                    "key": "discovery_balance",
+                    "value": "balanced"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "column",
+              "gap": 0,
+              "blocks": [
+                {
+                  "type": "button",
+                  "when": "discovery_balance=discover",
+                  "text": "● Fresh",
+                  "colors": [
+                    "#FF2A54",
+                    "#991133"
+                  ],
+                  "corner": 16,
+                  "set": {
+                    "key": "discovery_balance",
+                    "value": "discover"
+                  }
+                },
+                {
+                  "type": "button",
+                  "when": "discovery_balance!=discover",
+                  "text": "Fresh",
+                  "filled": false,
+                  "glass": 20,
+                  "corner": 16,
+                  "set": {
+                    "key": "discovery_balance",
+                    "value": "discover"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "space",
+          "size": 4
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "button",
+              "text": "Queue Radar",
+              "icon": "assets/ic_queue.png",
+              "colors": [
+                "#FF2A54",
+                "#B8143B"
+              ],
+              "corner": 18,
+              "openSheet": "vibe_queue_radar"
+            },
+            {
+              "type": "button",
+              "text": "Vibe Studio",
+              "icon": "assets/ic_studio.png",
+              "filled": false,
+              "glass": 22,
+              "corner": 18,
+              "page": "vibe-studio"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "about": "Mochy Community module catalog — add via Settings > Modules > Add a module.",
+  "modules": [
+    {
+      "name": "YouTube Vibe & Suggestions",
+      "description": "Mochy-native frosted dual-shader Vibe Studio, Quick Tuner & CSS-animated Queue Radar — keeping Mochy's main UI 100% untouched.",
+      "url": "https://raw.githubusercontent.com/starpayorg-sketch/Mochy-Vibe-Module/main/modules/youtube-suggestions/manifest.json",
+      "adds": [
+        "look"
+      ],
+      "author": "Mochy Community",
+      "icon": "https://raw.githubusercontent.com/starpayorg-sketch/Mochy-Vibe-Module/main/modules/youtube-suggestions/assets/icon.png"
+    }
+  ]
+}
